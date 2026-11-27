@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+price_watchdog.db
+node_modules/
+dist/

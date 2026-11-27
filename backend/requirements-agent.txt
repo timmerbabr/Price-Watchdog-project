@@ -1,0 +1,2 @@
+# Optional CrewAI integration; install separately if supported by your Python environment.
+crewai==0.102.0

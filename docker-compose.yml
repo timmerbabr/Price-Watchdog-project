@@ -1,0 +1,24 @@
+services:
+  api:
+    build: ./backend
+    container_name: price-watchdog-api
+    env_file:
+      - ./backend/.env
+    ports:
+      - "8000:8000"
+    volumes:
+      - watchdog_data:/app
+    restart: unless-stopped
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE: http://localhost:8000/api
+    container_name: price-watchdog-ui
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+volumes:
+  watchdog_data:
